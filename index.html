@@ -1,0 +1,32 @@
+// Запуск npx serve
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CRM — отдел продаж</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+    <header><h1>CRM отдела продаж</h1></header>
+    <nav aria-label="Основная навигация">
+      <ul>
+        <li><a href="#pipeline">Воронка сделок</a></li>
+        <li><a href="#clients">Клиенты</a></li>
+        <li><a href="#deals">Таблица сделок</a></li>
+        <li><a href="#activities">История взаимодействий</a></li>
+      </ul>
+    </nav>
+    <main>
+      <section id="pipeline"><h2>Воронка сделок</h2><div id="pipeline-mount"></div></section>
+      <section id="clients"><h2>Карточки клиентов</h2><div id="clients-mount"></div></section>
+      <section id="deals"><h2>Сделки</h2><div class="table-wrap" id="deals-mount"></div></section>
+      <section id="activities"><h2>История взаимодействий</h2><div id="activities-mount"></div></section>
+    </main>
+</body>
+</html>
