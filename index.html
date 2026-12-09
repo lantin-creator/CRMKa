@@ -1,5 +1,5 @@
-// Запуск npx serve
 <!DOCTYPE html>
+<!-- Запуск: npx serve -->
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -10,12 +10,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="reset.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="components.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
     <header><h1>CRM отдела продаж</h1></header>
     <nav aria-label="Основная навигация">
       <ul>
+        <li><a href="#filters">Фильтры</a></li>
         <li><a href="#pipeline">Воронка сделок</a></li>
         <li><a href="#clients">Клиенты</a></li>
         <li><a href="#deals">Таблица сделок</a></li>
@@ -23,6 +25,7 @@
       </ul>
     </nav>
     <main>
+      <section id="filters"><h2>Фильтры сделок</h2><div id="filters-mount"></div></section>
       <section id="pipeline"><h2>Воронка сделок</h2><div id="pipeline-mount"></div></section>
       <section id="clients"><h2>Карточки клиентов</h2><div id="clients-mount"></div></section>
       <section id="deals"><h2>Сделки</h2><div class="table-wrap" id="deals-mount"></div></section>
@@ -30,3 +33,4 @@
     </main>
 </body>
 </html>
+ 
