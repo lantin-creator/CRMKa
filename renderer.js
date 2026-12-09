@@ -134,7 +134,10 @@ export function renderDealsTable(deals, clients, sort = { key: null, dir: 'asc' 
   const tbody = el('tbody');
   deals.forEach((d) => {
     const tr = el('tr', undefined, { 'data-deal-id': d.id });
-    const th = el('th', undefined, { scope: 'row' });
+    const th = el('th', undefined, {
+      scope: 'row',
+      'data-label': 'Сделка'
+    });
     th.append(el('button', d.title, { type: 'button', class: 'row-open', 'aria-haspopup': 'dialog' }));
     const cell = (labelText, content, cls) => {
       const td = el('td', undefined, { 'data-label': labelText, ...(cls ? { class: cls } : {}) });
