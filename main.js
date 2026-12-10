@@ -1,5 +1,6 @@
 import { clients, deals, activities, DEAL_STAGES } from './data.js';
 import './navigation.js';
+import './theme.js';
 import { renderClientCard, renderPipeline, renderDealsTable, renderActivityList, dealPriority, PRIORITY_ORDER } from './renderer.js';
 import { renderFilters } from './filters.js';
 import { openDealModal } from './modal.js';

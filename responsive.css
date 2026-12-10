@@ -34,6 +34,7 @@ body > header.app-header {
 
   min-height: 64px;
   padding: 12px var(--page-gutter);
+  flex-wrap: wrap;
 }
 
 .app-header h1 {
@@ -198,7 +199,7 @@ body > nav.sidebar {
 
   inset: 0;
 
-  background: rgb(17 20 35 / 52%);
+  background: var(--overlay);
   opacity: 0;
 
   transition: opacity 240ms ease;
@@ -564,7 +565,7 @@ a.btn {
 
     background: var(--bg-2);
 
-    box-shadow: 2px 0 4px rgb(0 0 0 / 6%);
+    box-shadow: var(--shadow-sticky);
   }
 
   .data-table thead th:first-child {

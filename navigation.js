@@ -130,3 +130,32 @@ if (menuButton && sidebar && overlay && main) {
 
   handleBreakpointChange();
 }
+
+const navLinks = [...document.querySelectorAll('#primary-nav a[href^="#"]')];
+
+function setActiveLink(hash) {
+  navLinks.forEach((link) => {
+    const isActive = link.hash === hash;
+    link.classList.toggle('is-active', isActive);
+    if (isActive) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+
+if (navLinks.length) {
+  const spy = new IntersectionObserver(
+    (entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting);
+      if (visible.length) setActiveLink(`#${visible[visible.length - 1].target.id}`);
+    },
+    { rootMargin: '-15% 0px -70% 0px' }
+  );
+
+  navLinks.forEach((link) => {
+    const section = document.querySelector(link.hash);
+    if (section) spy.observe(section);
+    link.addEventListener('click', () => setActiveLink(link.hash));
+  });
+
+  setActiveLink(navLinks.some((l) => l.hash === location.hash) ? location.hash : navLinks[0].hash);
+}

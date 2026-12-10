@@ -4,11 +4,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="theme-init.js"></script>
   <title>CRM — отдел продаж</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="reset.css">
+  <link rel="stylesheet" href="themes.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="responsive.css">
@@ -30,6 +32,23 @@
   </button>
 
   <h1>CRM отдела продаж</h1>
+
+  <div class="theme-controls" role="group" aria-label="Оформление">
+    <label class="theme-controls__field">
+      <span class="visually-hidden">Тема оформления</span>
+      <select id="theme-select" class="theme-select">
+        <option value="auto">Как в системе</option>
+        <option value="light">Светлая</option>
+        <option value="dark">Тёмная</option>
+        <option value="corporate">Corporate Blue</option>
+      </select>
+    </label>
+    <label class="theme-controls__field">
+      <span class="visually-hidden">Акцентный цвет</span>
+      <input type="color" id="accent-picker" class="accent-picker" value="#4f46e5">
+    </label>
+    <button type="button" id="accent-reset" class="btn btn--icon theme-reset" title="Сбросить акцентный цвет" aria-label="Сбросить акцентный цвет" hidden>↺</button>
+  </div>
 </header>
 
 <div class="nav-overlay" data-nav-overlay hidden></div>

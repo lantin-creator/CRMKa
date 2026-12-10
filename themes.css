@@ -1,0 +1,188 @@
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg-1: #f6f7fb;
+  --bg-2: #ffffff;
+  --bg-3: #eceff6;
+  --text-1: #1b2033;
+  --text-2: #4a5270;
+  --text-3: #7a829c;
+  --border-1: #dde1ec;
+  --border-2: #b9c0d4;
+
+  --accent: #4f46e5;
+  --accent-rgb: 79, 70, 229;
+  --on-accent: #ffffff;
+  --accent-mix: #000000;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --warning-strong: #b45309;
+  --error: #dc2626;
+  --info: #0284c7;
+  --on-status: #ffffff;
+
+  --focus: #d97706;
+  --focus-halo: rgb(217 119 6 / .25);
+  --zebra: #f8f9fd;
+  --row-hover: #e9ecfb;
+  --overlay: rgb(17 20 35 / .55);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .06);
+  --shadow-2: 0 4px 10px rgb(0 0 0 / .08);
+  --shadow-3: 0 12px 28px rgb(0 0 0 / .14);
+  --shadow-sticky: 2px 0 4px rgb(0 0 0 / .06);
+
+  --radius-1: 4px;
+  --radius-2: 8px;
+  --radius-3: 12px;
+  --radius-4: 999px;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg-1: #0f1220;
+  --bg-2: #171a2b;
+  --bg-3: #20243a;
+  --text-1: #e8eaf6;
+  --text-2: #b4bad3;
+  --text-3: #8b93b3;
+  --border-1: #2c3150;
+  --border-2: #434a70;
+
+  --accent: #818cf8;
+  --accent-rgb: 129, 140, 248;
+  --on-accent: #0b1020;
+  --accent-mix: #ffffff;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+  --warning-strong: #f59e0b;
+  --error: #f87171;
+  --info: #38bdf8;
+  --on-status: #0b1020;
+
+  --focus: #fbbf24;
+  --focus-halo: rgb(251 191 36 / .3);
+  --zebra: #1b1f33;
+  --row-hover: #262b47;
+  --overlay: rgb(0 0 0 / .65);
+
+  --shadow-1: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-2: 0 4px 10px rgb(0 0 0 / .45);
+  --shadow-3: 0 12px 28px rgb(0 0 0 / .6);
+  --shadow-sticky: 2px 0 4px rgb(0 0 0 / .4);
+}
+
+:root[data-theme="corporate"] {
+  color-scheme: light;
+
+  --bg-1: #eef3fa;
+  --bg-2: #ffffff;
+  --bg-3: #e1eaf6;
+  --text-1: #0f2540;
+  --text-2: #3a5373;
+  --text-3: #587190;
+  --border-1: #cbd9ea;
+  --border-2: #9bb3d0;
+
+  --accent: #0b5cad;
+  --accent-rgb: 11, 92, 173;
+  --on-accent: #ffffff;
+  --accent-mix: #000000;
+
+  --success: #15803d;
+  --warning: #b45309;
+  --warning-strong: #92400e;
+  --error: #c62828;
+  --info: #0369a1;
+  --on-status: #ffffff;
+
+  --focus: #d97706;
+  --focus-halo: rgb(217 119 6 / .25);
+  --zebra: #f4f8fd;
+  --row-hover: #dfeaf8;
+  --overlay: rgb(8 28 56 / .6);
+
+  --shadow-1: 0 1px 2px rgb(15 37 64 / .08);
+  --shadow-2: 0 4px 10px rgb(15 37 64 / .1);
+  --shadow-3: 0 12px 28px rgb(15 37 64 / .2);
+  --shadow-sticky: 2px 0 4px rgb(15 37 64 / .1);
+
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 6px;
+  --radius-4: 999px;
+
+  --header-bg: #0b2a4a;
+  --header-text: #ffffff;
+  --header-border: #0b2a4a;
+}
+
+:root {
+  --accent-hover: color-mix(in srgb, var(--accent) 82%, var(--accent-mix));
+  --accent-active: color-mix(in srgb, var(--accent) 66%, var(--accent-mix));
+  --accent-soft: rgba(var(--accent-rgb), .12);
+
+  --header-bg: var(--bg-2);
+  --header-text: var(--text-1);
+  --header-border: var(--border-1);
+}
+
+.theme-controls {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.theme-select {
+  min-height: var(--touch-size, 44px);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-2);
+  background: var(--bg-2);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.accent-picker {
+  width: var(--touch-size, 44px);
+  height: var(--touch-size, 44px);
+  padding: 3px;
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius-2);
+  background: var(--bg-2);
+  cursor: pointer;
+}
+.accent-picker::-webkit-color-swatch-wrapper { padding: 0; }
+.accent-picker::-webkit-color-swatch { border: 0; border-radius: calc(var(--radius-2) - 2px); }
+.accent-picker::-moz-color-swatch { border: 0; border-radius: calc(var(--radius-2) - 2px); }
+
+.theme-reset { color: var(--header-text); }
+.theme-reset:hover:not(:disabled) { background: var(--bg-3); color: var(--text-1); }
+
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition:
+    background-color .3s ease,
+    color .3s ease,
+    border-color .3s ease,
+    outline-color .3s ease,
+    box-shadow .3s ease,
+    fill .3s ease,
+    stroke .3s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.theme-transition,
+  html.theme-transition *,
+  html.theme-transition *::before,
+  html.theme-transition *::after {
+    transition: none !important;
+  }
+}
