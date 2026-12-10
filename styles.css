@@ -18,10 +18,10 @@ body > main { grid-area: main; padding: var(--space-5); display: grid; gap: var(
 body > footer { grid-area: footer; padding: var(--space-4) var(--space-5); background: var(--bg-3); color: var(--text-3); font-size: var(--fs-2); }
 nav ul { display: grid; gap: var(--space-2); }
 nav a { display: block; padding: var(--space-2) var(--space-3); border-radius: var(--radius-2); text-decoration: none; color: var(--text-2); }
-nav a:hover { background: var(--bg-3); color: var(--accent); }
-nav.sidebar a.is-active, nav.sidebar a.is-active:hover { background: var(--accent-soft); color: var(--accent); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
-main a:not(.btn), .modal a:not(.btn) { color: var(--accent); text-underline-offset: 2px; }
-main a:not(.btn):hover, .modal a:not(.btn):hover { color: var(--accent-hover); text-decoration: underline; }
+nav a:hover { background: var(--bg-3); color: var(--accent-text); }
+nav.sidebar a.is-active, nav.sidebar a.is-active:hover { background: var(--accent-soft); color: var(--accent-text); font-weight: 600; box-shadow: inset 3px 0 0 var(--accent); }
+main a:not(.btn), .modal a:not(.btn) { color: var(--accent-text); text-underline-offset: 2px; }
+main a:not(.btn):hover, .modal a:not(.btn):hover { color: var(--accent-text); text-decoration: underline; }
 
 .pipeline { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: var(--space-4); overflow-x: auto; padding-bottom: var(--space-3); }
 .pipeline__col { display: grid; align-content: start; gap: var(--space-3); padding: var(--space-3); background: var(--bg-3); border-radius: var(--radius-3); }
@@ -32,7 +32,7 @@ main a:not(.btn):hover, .modal a:not(.btn):hover { color: var(--accent-hover); t
 .card dl { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-3); font-size: var(--fs-2); }
 .card dt { color: var(--text-3); }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-1); }
-.tags li { padding: 0 var(--space-2); background: var(--accent-soft); border-radius: var(--radius-4); font-size: var(--fs-1); color: var(--accent); }
+.tags li { padding: 0 var(--space-2); background: var(--accent-soft); border-radius: var(--radius-4); font-size: var(--fs-1); color: var(--accent-text); }
 .badge { padding: var(--space-1) var(--space-2); border-radius: var(--radius-4); color: var(--on-status); background: var(--info); white-space: nowrap; }
 .badge--active, .badge--won, .badge--done { background: var(--success); }
 .badge--lead, .badge--proposal, .badge--planned { background: var(--warning); }

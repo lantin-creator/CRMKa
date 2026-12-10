@@ -26,7 +26,10 @@ if (Theme) {
   }
 
   select?.addEventListener('change', () => {
-    withTransition(() => Theme.setMode(select.value));
+    withTransition(() => {
+      Theme.setMode(select.value);
+      Theme.applyAccent(Theme.getAccent());
+    });
     syncControls();
   });
 
@@ -43,7 +46,10 @@ if (Theme) {
 
   Theme.darkQuery.addEventListener('change', () => {
     if (Theme.getMode() !== 'auto') return;
-    withTransition(() => Theme.applyTheme());
+    withTransition(() => {
+      Theme.applyTheme();
+      Theme.applyAccent(Theme.getAccent());
+    });
     syncControls();
   });
 

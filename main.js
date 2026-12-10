@@ -4,6 +4,7 @@ import './theme.js';
 import { renderClientCard, renderPipeline, renderDealsTable, renderActivityList, dealPriority, PRIORITY_ORDER } from './renderer.js';
 import { renderFilters } from './filters.js';
 import { openDealModal } from './modal.js';
+import { openClientForm, showToast, initDay5UI } from './day5.js';
 
 const byId = (id) => document.getElementById(id);
 const mount = (id, node) => byId(id).replaceChildren(node);
@@ -11,6 +12,8 @@ const clientOf = (deal) => clients.find((c) => c.id === deal.clientId);
 
 let filters = { query: '', stage: 'all', priorities: new Set(), view: 'pipeline' };
 let sort = { key: null, dir: 'asc' };
+let clientsPage = 1;
+const CLIENTS_PER_PAGE = 6;
 
 const SORTERS = {
   title: (a, b) => a.title.localeCompare(b.title, 'ru'),
@@ -44,12 +47,88 @@ function render() {
   panel.update(list.length, deals.length, isDirty());
 }
 
-const clientsList = document.createElement('div');
-clientsList.className = 'grid-cards';
-clients.forEach((c) => clientsList.append(renderClientCard(c)));
+function renderClients() {
+  const start = (clientsPage - 1) * CLIENTS_PER_PAGE;
+  const visible = clients.slice(start, start + CLIENTS_PER_PAGE);
+  const list = document.createElement('div');
+  list.className = 'grid-cards';
+  visible.forEach((client) => list.append(renderClientCard(client)));
+  if (!visible.length) {
+    const empty = document.createElement('p');
+    empty.className = 'empty';
+    empty.textContent = 'Клиентов пока нет.';
+    list.append(empty);
+  }
+  mount('clients-mount', list);
+  byId('clients-mount').setAttribute('aria-busy', 'false');
+
+  const totalPages = Math.max(1, Math.ceil(clients.length / CLIENTS_PER_PAGE));
+  const pagination = document.createElement('div');
+  pagination.className = 'clients-pagination__inner';
+  if (totalPages > 1) {
+    const previous = document.createElement('button');
+    previous.type = 'button';
+    previous.className = 'btn';
+    previous.textContent = 'Назад';
+    previous.disabled = clientsPage === 1;
+    previous.dataset.page = String(clientsPage - 1);
+    previous.setAttribute('aria-label', 'Предыдущая страница');
+    const pages = document.createElement('div');
+    pages.className = 'clients-pagination__pages';
+    for (let page = 1; page <= totalPages; page += 1) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn';
+      button.textContent = String(page);
+      button.dataset.page = String(page);
+      button.setAttribute('aria-label', `Страница ${page}`);
+      if (page === clientsPage) button.setAttribute('aria-current', 'page');
+      pages.append(button);
+    }
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'btn';
+    next.textContent = 'Вперёд';
+    next.disabled = clientsPage === totalPages;
+    next.dataset.page = String(clientsPage + 1);
+    next.setAttribute('aria-label', 'Следующая страница');
+    pagination.append(previous, pages, next);
+  }
+  const status = document.createElement('span');
+  status.className = 'clients-pagination__status';
+  status.setAttribute('aria-live', 'polite');
+  status.textContent = `Показано ${visible.length} из ${clients.length} клиентов`;
+  pagination.append(status);
+  mount('clients-pagination', pagination);
+}
+
 mount('filters-mount', panel.form);
-mount('clients-mount', clientsList);
+renderClients();
 mount('activities-mount', renderActivityList(activities, deals));
+initDay5UI();
+
+byId('clients-pagination').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-page]');
+  if (!button || button.disabled) return;
+  const nextPage = Number(button.dataset.page);
+  const totalPages = Math.max(1, Math.ceil(clients.length / CLIENTS_PER_PAGE));
+  if (!Number.isInteger(nextPage) || nextPage < 1 || nextPage > totalPages || nextPage === clientsPage) return;
+  clientsPage = nextPage;
+  renderClients();
+  byId('clients-pagination').querySelector('[aria-current="page"]')?.focus();
+});
+
+byId('client-add').addEventListener('click', (event) => {
+  openClientForm({
+    opener: event.currentTarget,
+    onCreate(client) {
+      clients.push(client);
+      clientsPage = Math.ceil(clients.length / CLIENTS_PER_PAGE);
+      renderClients();
+      showToast(`Клиент «${client.name}» добавлен.`);
+    },
+  });
+});
 render();
 
 byId('deals-mount').addEventListener('click', (e) => {

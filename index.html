@@ -14,10 +14,11 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="components.css">
   <link rel="stylesheet" href="responsive.css">
+  <link rel="stylesheet" href="day5.css">
   <script type="module" src="main.js"></script>
 </head>
 <body>
-    
+<a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <header class="app-header">
   <button
     class="menu-toggle"
@@ -68,13 +69,27 @@
     <li><a href="#activities">История взаимодействий</a></li>
   </ul>
 </nav>
-<main>
+<main id="main-content">
   <section id="filters"><h2>Фильтры сделок</h2><div id="filters-mount"></div></section>
-  <section id="pipeline"><h2>Воронка сделок</h2><div id="pipeline-mount"></div></section>
-  <section id="clients"><h2>Карточки клиентов</h2><div id="clients-mount"></div></section>
-  <section id="deals"><h2>Сделки</h2><div class="table-wrap" id="deals-mount"></div></section>
-  <section id="activities"><h2>История взаимодействий</h2><div id="activities-mount"></div></section>
+  <section id="pipeline" role="tabpanel" aria-labelledby="view-tab-pipeline" tabindex="0"><h2>Воронка сделок</h2><div id="pipeline-mount"></div></section>
+  <section id="clients">
+    <div class="clients-heading"><h2>Карточки клиентов</h2><button type="button" id="client-add" class="btn btn--primary">Добавить клиента</button></div>
+    <div id="clients-mount" aria-live="polite" aria-busy="true">
+      <div class="grid-cards" aria-hidden="true">
+        <div class="card skeleton-card"><span class="skeleton-line skeleton-line--title"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--short"></span></div>
+        <div class="card skeleton-card"><span class="skeleton-line skeleton-line--title"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--short"></span></div>
+        <div class="card skeleton-card"><span class="skeleton-line skeleton-line--title"></span><span class="skeleton-line"></span><span class="skeleton-line skeleton-line--short"></span></div>
+      </div>
+    </div>
+    <nav id="clients-pagination" class="clients-pagination" aria-label="Страницы клиентов"></nav>
+  </section>
+  <section id="deals" role="tabpanel" aria-labelledby="view-tab-table" tabindex="0"><h2>Сделки</h2><div class="table-wrap" id="deals-mount"></div></section>
+  <section id="activities">
+    <div class="activities-heading"><h2>История взаимодействий</h2><button type="button" id="activities-toggle" class="btn accordion-toggle" aria-expanded="true" aria-controls="activities-mount"><span class="accordion-toggle__label">Скрыть историю</span><span class="accordion-toggle__icon" aria-hidden="true">⌄</span></button></div>
+    <div id="activities-mount"></div>
+  </section>
 </main>
+<div id="toast-region"></div>
 </body>
 </html>
  

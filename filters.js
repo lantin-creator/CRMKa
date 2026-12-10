@@ -32,11 +32,41 @@ export function renderFilters(stages, onChange) {
   PRIORITY_ORDER.forEach((p) => prioGroup.append(choice('checkbox', 'priority', p, PRIORITIES[p].text)));
   prio.append(prioGroup);
 
-  const view = el('fieldset', undefined, { class: 'field' });
-  view.append(el('legend', 'Вид'));
-  const viewGroup = el('div', undefined, { class: 'choice-group' });
-  viewGroup.append(choice('radio', 'view', 'pipeline', 'Воронка', true), choice('radio', 'view', 'table', 'Таблица'));
+  const view = el('div', undefined, { class: 'field' });
+  view.append(el('span', 'Вид', { class: 'field__label', id: 'view-tabs-label' }));
+  const viewGroup = el('div', undefined, { class: 'view-tabs', role: 'tablist', 'aria-labelledby': 'view-tabs-label' });
+  const pipelineTab = el('button', 'Воронка', { type: 'button', id: 'view-tab-pipeline', class: 'view-tab', role: 'tab', 'aria-selected': 'true', 'aria-controls': 'pipeline', tabindex: '0', 'data-view': 'pipeline' });
+  const tableTab = el('button', 'Таблица', { type: 'button', id: 'view-tab-table', class: 'view-tab', role: 'tab', 'aria-selected': 'false', 'aria-controls': 'deals', tabindex: '-1', 'data-view': 'table' });
+  viewGroup.append(pipelineTab, tableTab);
   view.append(viewGroup);
+
+  function selectView(value, notify = true) {
+    const tabs = [...viewGroup.querySelectorAll('[role="tab"]')];
+    tabs.forEach((tab) => {
+      const selected = tab.dataset.view === value;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    if (notify) onChange(read());
+  }
+  viewGroup.addEventListener('click', (event) => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) selectView(tab.dataset.view);
+  });
+  viewGroup.addEventListener('keydown', (event) => {
+    const tabs = [...viewGroup.querySelectorAll('[role="tab"]')];
+    const current = tabs.indexOf(document.activeElement);
+    if (current < 0) return;
+    let next = current;
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    tabs[next].focus();
+    selectView(tabs[next].dataset.view);
+  });
 
   const actions = el('div', undefined, { class: 'filters__actions' });
   const reset = el('button', 'Сбросить', { type: 'button', class: 'btn', disabled: '' });
@@ -51,12 +81,13 @@ export function renderFilters(stages, onChange) {
       query: String(fd.get('q')).trim().toLowerCase(),
       stage: fd.get('stage'),
       priorities: new Set(fd.getAll('priority')),
-      view: fd.get('view'),
+      view: viewGroup.querySelector('[role="tab"][aria-selected="true"]')?.dataset.view ?? 'pipeline',
     };
   };
   form.addEventListener('input', () => onChange(read()));
   reset.addEventListener('click', () => {
     form.reset();
+    selectView('pipeline', false);
     onChange(read());
     searchInput.focus();
   });
